@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>দোকান নিবন্ধন | LocalShop</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Hind Siliguri',sans-serif;background:#F5F7F5;color:#202B25;padding:20px}
+.container{max-width:650px;margin:25px auto;background:white;border-radius:18px;padding:30px;box-shadow:0 8px 35px #0000000b}
+.logo{text-align:center;color:#087C50;font-size:30px;font-weight:800}
+.subtitle{text-align:center;color:#718078;margin:5px 0 25px}
+h2{font-size:23px;margin-bottom:18px}
+label{display:block;font-weight:600;margin:14px 0 5px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #dce5df;border-radius:9px;font:inherit;outline:none;background:#fff}
+input:focus,select:focus,textarea:focus{border-color:#087C50}
+textarea{resize:vertical;min-height:80px}
+button{width:100%;padding:13px;background:#087C50;color:white;border:0;border-radius:9px;font:inherit;font-weight:700;margin-top:18px;cursor:pointer}
+button:disabled{opacity:.6}
+.note{background:#edf7f0;padding:12px;border-radius:9px;color:#246344;font-size:14px;margin:15px 0}
+#message{margin-top:15px;padding:12px;border-radius:8px;display:none}
+.success{background:#e7f7eb;color:#126335}
+.error{background:#fff0ed;color:#a42c20}
+.back{text-align:center;margin-top:20px}
+.back a{color:#087C50;text-decoration:none}
+.hidden{display:none}
+</style>
+</head>
+
+<body>
+<div class="container">
+  <div class="logo">LocalShop</div>
+  <p class="subtitle">আপনার দোকানকে নিয়ে আসুন অনলাইনে</p>
+
+  <h2>দোকান নিবন্ধন ফর্ম</h2>
+
+  <div class="note">
+    আপনার সঠিক তথ্য দিন। নিবন্ধনের পর Admin আপনার দোকান যাচাই করবেন।
+  </div>
+
+  <form id="shopForm">
+    <label>দোকানের নাম *</label>
+    <input id="shopName" required placeholder="যেমন: সবুজ স্টোর">
+
+    <label>দোকান মালিকের নাম *</label>
+    <input id="ownerName" required placeholder="আপনার পুরো নাম">
+
+    <label>মোবাইল নম্বর *</label>
+    <input id="phone" type="tel" required placeholder="01XXXXXXXXX" maxlength="11">
+
+    <label>দোকানের ক্যাটাগরি *</label>
+    <select id="category" required>
+      <option value="">ক্যাটাগরি নির্বাচন করুন</option>
+      <option>মুদি ও বাজার</option>
+      <option>পোশাক</option>
+      <option>ফার্মেসি</option>
+      <option>ইলেকট্রনিক্স</option>
+      <option>রেস্টুরেন্ট</option>
+      <option>স্টেশনারি</option>
+      <option>ফল ও সবজি</option>
+      <option>কসমেটিকস</option>
+      <option>জুতা</option>
+      <option>হার্ডওয়্যার</option>
+      <option>অন্যান্য</option>
+    </select>
+
+    <label>দোকানের সম্পূর্ণ ঠিকানা *</label>
+    <textarea id="address" required placeholder="গ্রাম/এলাকা, ইউনিয়ন, উপজেলা, জেলা"></textarea>
+
+    <button type="button" id="sendOtp">মোবাইলে OTP পাঠান</button>
+
+    <div id="otpSection" class="hidden">
+      <label>SMS-এ পাওয়া OTP লিখুন</label>
+      <input id="otp" inputmode="numeric" maxlength="6" placeholder="৬ সংখ্যার OTP">
+      <button type="button" id="verifyOtp">OTP যাচাই ও নিবন্ধন সম্পন্ন করুন</button>
+    </div>
+
+    <div id="recaptcha-container"></div>
+    <div id="message"></div>
+  </form>
+
+  <div class="back">
+    <a href="index.html">← LocalShop হোমপেজে ফিরে যান</a>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import {
+  getAuth,
+  RecaptchaVerifier,
+  signInWithPhoneNumber
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import {
+  getFirestore,
+  doc,
+  setDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAYUYthynhfKFoon74XtAbEnqAg0VqRV5g",
+  authDomain: "localshop-42f6f.firebaseapp.com",
+  projectId: "localshop-42f6f",
+  storageBucket: "localshop-42f6f.firebasestorage.app",
+  messagingSenderId: "1075699287979",
+  appId: "1:1075699287979:web:f462e42d98faddf14a34ee",
+  measurementId: "G-523EGFRP7G"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const $ = id => document.getElementById(id);
+
+let confirmationResult = null;
+let verifier = null;
+
+function showMessage(message, type) {
+  $("message").textContent = message;
+  $("message").className = type;
+  $("message").style.display = "block";
+}
+
+function getPhone() {
+  let number = $("phone").value.trim().replace(/\s/g, "");
+  if (number.startsWith("+880")) return number;
+  if (number.startsWith("880")) return "+" + number;
+  if (number.startsWith("01") && number.length === 11)
+    return "+88" + number;
+  return null;
+}
+
+function validateForm() {
+  const fields = ["shopName","ownerName","phone","category","address"];
+  for (const id of fields) {
+    if (!$ (id).value.trim()) {
+      showMessage("সব প্রয়োজনীয় তথ্য পূরণ করুন।","error");
+      $(id).focus();
+      return false;
+    }
+  }
+
+  if (!getPhone()) {
+    showMessage("সঠিক ১১ সংখ্যার বাংলাদেশি মোবাইল নম্বর দিন।","error");
+    return false;
+  }
+  return true;
+}
+
+$("sendOtp").addEventListener("click", async () => {
+  if (!validateForm()) return;
+
+  $("sendOtp").disabled = true;
+
+  try {
+    if (!verifier) {
+      verifier = new RecaptchaVerifier(auth, "recaptcha-container", {
+        size: "normal"
+      });
+      await verifier.render();
+    }
+
+    confirmationResult = await signInWithPhoneNumber(
+      auth,
+      getPhone(),
+      verifier
+    );
+
+    $("otpSection").classList.remove("hidden");
+    $("sendOtp").textContent = "OTP পাঠানো হয়েছে";
+    showMessage("আপনার মোবাইলে OTP পাঠানো হয়েছে।","success");
+
+  } catch (error) {
+    showMessage("OTP পাঠানো যায়নি: " + error.message,"error");
+    if (verifier) {
+      verifier.clear();
+      verifier = null;
+    }
+  } finally {
+    $("sendOtp").disabled = false;
+  }
+});
+
+$("verifyOtp").addEventListener("click", async () => {
+  const code = $("otp").value.trim();
+
+  if (!confirmationResult || !/^\d{6}$/.test(code)) {
+    showMessage("সঠিক ৬ সংখ্যার OTP লিখুন।","error");
+    return;
+  }
+
+  $("verifyOtp").disabled = true;
+
+  try {
+    const result = await confirmationResult.confirm(code);
+    const user = result.user;
+
+    await setDoc(doc(db, "shops", user.uid), {
+      shopName: $("shopName").value.trim(),
+      ownerName: $("ownerName").value.trim(),
+      phone: user.phoneNumber,
+      category: $("category").value,
+      address: $("address").value.trim(),
+      ownerUid: user.uid,
+      approvalStatus: "pending",
+      subscriptionStatus: "trial",
+      createdAt: serverTimestamp()
+    });
+
+    showMessage(
+      "নিবন্ধন সফল! আপনার দোকান Admin-এর অনুমোদনের অপেক্ষায় আছে।",
+      "success"
+    );
+
+    $("shopForm").reset();
+    $("otpSection").classList.add("hidden");
+    $("sendOtp").textContent = "মোবাইলে OTP পাঠান";
+
+  } catch (error) {
+    showMessage("সমস্যা হয়েছে: " + error.message,"error");
+  } finally {
+    $("verifyOtp").disabled = false;
+  }
+});
+</script>
+</body>
+  </html>
+  
