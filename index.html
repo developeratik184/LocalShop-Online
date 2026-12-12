@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#087c50" />
+  <meta name="description" content="LocalShop - আপনার এলাকার সব দোকান, এক অ্যাপে।" />
+  <title>LocalShop | আপনার এলাকার সব দোকান</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="LocalShop home"><span class="brand-mark">L</span><span>Local<span class="brand-green">Shop</span><small>আপনার এলাকার সব দোকান, এক অ্যাপে।</small></span></a>
+    <nav class="desktop-nav"><a href="#home" data-i18n="home">হোম</a><a href="#categories" data-i18n="categories">ক্যাটাগরি</a><a href="#shops" data-i18n="shops">দোকান</a></nav>
+    <div class="header-actions"><button class="language" id="languageBtn" type="button">EN</button><button class="login-btn" id="loginBtn" type="button" data-i18n="login">লগইন</button><button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button></div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy"><span class="eyebrow" data-i18n="eyebrow">আপনার আশেপাশের কেনাকাটা</span><h1 data-i18n="heroTitle">আপনার এলাকার সব দোকান,<br><em>এখন হাতের মুঠোয়।</em></h1><p data-i18n="heroText">কাছের দোকান খুঁজুন, পছন্দের পণ্য বেছে নিন এবং ঘরে বসেই অর্ডার করুন।</p>
+        <div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="দোকান বা পণ্যের নাম লিখুন..." data-placeholder="searchPlaceholder"><button id="searchBtn" type="button" data-i18n="search">খুঁজুন</button></div>
+        <div class="location-line"><span>📍</span><span data-i18n="deliveryTo">ডেলিভারি লোকেশন:</span><button id="locationBtn" type="button">নবাবগঞ্জ, বাংলাদেশ ▾</button></div>
+      </div>
+      <div class="hero-art"><div class="art-circle"></div><div class="shop-illustration"><div class="awning"><i></i><i></i><i></i><i></i><i></i></div><div class="shop-sign">LocalShop</div><div class="shop-window"><div class="shelf"></div><div class="product p1"></div><div class="product p2"></div><div class="product p3"></div></div><div class="shop-door"></div></div><div class="floating-card card-one">🛍️ <span data-i18n="nearbyShops">কাছের দোকান</span></div><div class="floating-card card-two">🚚 <span data-i18n="homeDelivery">হোম ডেলিভারি</span></div></div>
+    </section>
+
+    <section class="trust-strip"><div><b>🏪</b><span data-i18n="localShops">স্থানীয় দোকান</span></div><div><b>📦</b><span data-i18n="easyOrder">সহজ অর্ডার</span></div><div><b>💵</b><span data-i18n="cashOnDelivery">ক্যাশ অন ডেলিভারি</span></div><div><b>🤝</b><span data-i18n="supportLocal">স্থানীয় ব্যবসায় সহায়তা</span></div></section>
+
+    <section class="section" id="categories"><div class="section-heading"><div><span class="eyebrow" data-i18n="browse">কেনাকাটা শুরু করুন</span><h2 data-i18n="popularCategories">জনপ্রিয় ক্যাটাগরি</h2></div><a href="#categories" class="see-all" data-i18n="seeAll">সব দেখুন →</a></div><div class="category-grid" id="categoryGrid">
+      <button class="category active" data-category="all"><span>🛒</span><b data-i18n="all">সব</b></button>
+      <button class="category" data-category="grocery"><span>🥬</span><b data-i18n="grocery">মুদি ও বাজার</b></button>
+      <button class="category" data-category="clothes"><span>👕</span><b data-i18n="clothes">পোশাক</b></button>
+      <button class="category" data-category="pharmacy"><span>💊</span><b data-i18n="pharmacy">ফার্মেসি</b></button>
+      <button class="category" data-category="electronics"><span>📱</span><b data-i18n="electronics">ইলেকট্রনিক্স</b></button>
+      <button class="category" data-category="food"><span>🍲</span><b data-i18n="food">রেস্টুরেন্ট</b></button>
+      <button class="category" data-category="stationery"><span>📚</span><b data-i18n="stationery">স্টেশনারি</b></button>
+      <button class="category" data-category="beauty"><span>🧴</span><b data-i18n="beauty">কসমেটিকস</b></button>
+    </div></section>
+
+    <section class="section shops-section" id="shops"><div class="section-heading"><div><span class="eyebrow" data-i18n="aroundYou">আপনার আশেপাশে</span><h2 data-i18n="featuredShops">জনপ্রিয় দোকান</h2></div><span class="demo-label" data-i18n="sampleData">নমুনা তথ্য</span></div><div class="shop-grid" id="shopGrid">
+      <article class="shop-card" data-category="grocery" data-search="সবুজ স্টোর grocery green store"><div class="shop-image grocery-bg"><span>🥦</span><small data-i18n="openNow">খোলা আছে</small></div><div class="shop-info"><div class="shop-title"><h3 data-bn="সবুজ স্টোর" data-en="Green Store">সবুজ স্টোর</h3><span>★ 4.8</span></div><p data-bn="মুদি ও নিত্যপ্রয়োজনীয় পণ্য" data-en="Groceries and daily essentials">মুদি ও নিত্যপ্রয়োজনীয় পণ্য</p><div class="shop-meta"><span>📍 ০.৮ কিমি</span><span>৳ ২০ ডেলিভারি</span></div></div></article>
+      <article class="shop-card" data-category="food" data-search="স্বাদ রেস্টুরেন্ট taste restaurant"><div class="shop-image food-bg"><span>🍛</span><small data-i18n="openNow">খোলা আছে</small></div><div class="shop-info"><div class="shop-title"><h3 data-bn="স্বাদ রেস্টুরেন্ট" data-en="Taste Restaurant">স্বাদ রেস্টুরেন্ট</h3><span>★ 4.6</span></div><p data-bn="দেশি খাবার ও ফাস্টফুড" data-en="Local food and fast food">দেশি খাবার ও ফাস্টফুড</p><div class="shop-meta"><span>📍 ১.২ কিমি</span><span>৳ ৩০ ডেলিভারি</span></div></div></article>
+      <article class="shop-card" data-category="clothes" data-search="স্টাইল কর্নার style corner clothes"><div class="shop-image clothes-bg"><span>👗</span><small data-i18n="openNow">খোলা আছে</small></div><div class="shop-info"><div class="shop-title"><h3 data-bn="স্টাইল কর্নার" data-en="Style Corner">স্টাইল কর্নার</h3><span>★ 4.7</span></div><p data-bn="ছেলে ও মেয়েদের পোশাক" data-en="Clothing for men and women">ছেলে ও মেয়েদের পোশাক</p><div class="shop-meta"><span>📍 ১.৫ কিমি</span><span>৳ ৪০ ডেলিভারি</span></div></div></article>
+    </div><p class="empty-state" id="emptyState" hidden data-i18n="noResults">কোনো দোকান পাওয়া যায়নি। অন্য নামে খুঁজুন।</p></section>
+
+    <section class="seller-banner"><div><span class="eyebrow" data-i18n="sellerEyebrow">আপনি কি দোকানদার?</span><h2 data-i18n="sellerTitle">আপনার দোকানকে নিয়ে আসুন LocalShop-এ</h2><p data-i18n="sellerText">অনলাইনে নতুন ক্রেতার কাছে পৌঁছান এবং অর্ডার পরিচালনা করুন সহজে।</p><button id="sellerBtn" type="button" data-i18n="registerShop">দোকান নিবন্ধন করুন</button></div><div class="seller-icon">🏬</div></section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#home"><span class="brand-mark">L</span><span>Local<span class="brand-green">Shop</span><small data-i18n="tagline">আপনার এলাকার সব দোকান, এক অ্যাপে।</small></span></a><p>© 2026 LocalShop. <span data-i18n="footerText">স্থানীয় কেনাকাটার সহজ ঠিকানা।</span></p></footer>
+  <nav class="mobile-nav"><a href="#home">⌂<small data-i18n="home">হোম</small></a><a href="#categories">▦<small data-i18n="categories">ক্যাটাগরি</small></a><button id="cartBtn">🛒<small data-i18n="cart">কার্ট</small></button><button id="ordersBtn">▤<small data-i18n="orders">অর্ডার</small></button><button id="profileBtn">◉<small data-i18n="profile">প্রোফাইল</small></button></nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
