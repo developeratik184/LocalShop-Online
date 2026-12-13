@@ -1,176 +1,48 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#087C50">
-  <title>LocalShop | আপনার এলাকার সব দোকান</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#087C50"><title>LocalShop | আপনার এলাকার সব দোকান</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-<header class="header">
-  <a href="#" class="brand">
-    <span class="logo">L</span>
-    <span>LocalShop</span>
-  </a>
-
-  <nav>
-    <a href="#home">হোম</a>
-    <a href="#categories">ক্যাটাগরি</a>
-    <a href="#shops">দোকান</a>
-  </nav>
-
-  <div class="header-actions">
-    <button id="languageBtn">EN</button>
-    <button class="login-btn">লগইন</button>
-  </div>
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="brand-mark">L</span><span>Local<span class="brand-light">Shop</span></span></a>
+  <nav class="desktop-nav"><a class="active" href="index.html">হোম</a><a href="#categories">ক্যাটাগরি</a><a href="#shops">দোকান</a><a href="orders.html">অর্ডার</a></nav>
+  <div class="top-actions"><a class="icon-btn" href="cart.html" aria-label="কার্ট">🛒<span class="cart-count" id="cartCount">0</span></a><a class="btn btn-outline btn-small" href="login.html">লগইন</a><a class="btn btn-primary btn-small hide-mobile" href="register.html">দোকান খুলুন</a></div>
 </header>
-
 <main>
-
-<section class="hero" id="home">
-  <div class="hero-content">
-    <span class="tag">আপনার এলাকার কেনাকাটা</span>
-    <h1>আপনার এলাকার সব দোকান,<br>
-      <span>এখন হাতের মুঠোয়।</span>
-    </h1>
-    <p>কাছের দোকান খুঁজুন, পছন্দের পণ্য বেছে নিন এবং ঘরে বসেই অর্ডার করুন।</p>
-
-    <div class="search-box">
-      <input type="search" id="searchInput"
-        placeholder="দোকান বা পণ্যের নাম লিখুন...">
-      <button id="searchBtn">খুঁজুন</button>
-    </div>
-
-    <button class="location-btn">📍 আপনার লোকেশন নির্বাচন করুন</button>
-  </div>
-
-  <div class="hero-visual">
-    <div class="hero-circle"></div>
-    <div class="hero-bag">🛍️</div>
-    <div class="floating-card card-one">🥬 তাজা বাজার</div>
-    <div class="floating-card card-two">🚚 হোম ডেলিভারি</div>
-    <div class="floating-card card-three">🏪 কাছের দোকান</div>
-  </div>
+<section class="hero wrap">
+  <div class="hero-copy"><span class="eyebrow">আপনার এলাকার ডিজিটাল বাজার</span><h1>কাছের দোকান,<br><em>এখন হাতের মুঠোয়।</em></h1>
+  <p>নিজের এলাকার দোকান থেকে পছন্দের পণ্য খুঁজুন, অর্ডার করুন এবং ঘরে বসে গ্রহণ করুন।</p>
+  <div class="hero-search"><span>⌕</span><input id="homeSearch" placeholder="পণ্য বা দোকানের নাম লিখুন"><button class="btn btn-primary" id="homeSearchBtn">খুঁজুন</button></div>
+  <div class="hero-links"><a href="#categories">ক্যাটাগরি দেখুন →</a><a href="register.html">দোকান নিবন্ধন করুন →</a></div>
+  <div class="trust-row"><span>✓ স্থানীয় দোকান</span><span>✓ ক্যাশ অন ডেলিভারি</span><span>✓ সহজ অর্ডার</span></div></div>
+  <div class="hero-art"><div class="art-orbit"></div><div class="art-basket">🛍️</div><div class="float-chip chip-a">🥬 টাটকা বাজার</div><div class="float-chip chip-b">🏪 কাছের দোকান</div><div class="float-chip chip-c">🚚 ঘরে ডেলিভারি</div><div class="art-spark">✦</div></div>
 </section>
-
-<section class="features">
-  <div>🏪 স্থানীয় দোকান</div>
-  <div>📦 সহজ অর্ডার</div>
-  <div>💵 ক্যাশ অন ডেলিভারি</div>
-  <div>🤝 স্থানীয় ব্যবসায় সহায়তা</div>
-</section>
-
-<section class="section" id="categories">
-  <div class="section-heading">
-    <span class="tag">কেনাকাটা শুরু করুন</span>
-    <h2>জনপ্রিয় ক্যাটাগরি</h2>
-  </div>
-
-  <div class="category-grid">
-    <button class="category active" data-category="all">
-      <span>🛒</span>সব
-    </button>
-    <button class="category" data-category="grocery">
-      <span>🥬</span>মুদি ও বাজার
-    </button>
-    <button class="category" data-category="clothes">
-      <span>👕</span>পোশাক
-    </button>
-    <button class="category" data-category="pharmacy">
-      <span>💊</span>ফার্মেসি
-    </button>
-    <button class="category" data-category="electronics">
-      <span>📱</span>ইলেকট্রনিক্স
-    </button>
-    <button class="category" data-category="food">
-      <span>🍲</span>রেস্টুরেন্ট
-    </button>
-    <button class="category" data-category="stationery">
-      <span>📚</span>স্টেশনারি
-    </button>
-    <button class="category" data-category="beauty">
-      <span>🧴</span>কসমেটিকস
-    </button>
-  </div>
-</section>
-
-<section class="section" id="shops">
-  <div class="section-heading">
-    <span class="tag">আপনার আশেপাশে</span>
-    <h2>দোকান ঘুরে দেখুন</h2>
-    <p>এগুলো শুধু নমুনা দোকান।</p>
-  </div>
-
-  <div class="shop-grid">
-
-    <article class="shop-card" data-category="grocery">
-      <div class="shop-image grocery-image">🥦</div>
-      <div class="shop-info">
-        <h3>সবুজ স্টোর</h3>
-        <p>মুদি ও নিত্যপ্রয়োজনীয় পণ্য</p>
-        <div class="shop-meta">
-          <span>⭐ 4.8</span>
-          <span>৳ ২০ ডেলিভারি</span>
-        </div>
-      </div>
-    </article>
-
-    <article class="shop-card" data-category="food">
-      <div class="shop-image food-image">🍛</div>
-      <div class="shop-info">
-        <h3>স্বাদ রেস্টুরেন্ট</h3>
-        <p>দেশি খাবার ও ফাস্টফুড</p>
-        <div class="shop-meta">
-          <span>⭐ 4.6</span>
-          <span>৳ ৩০ ডেলিভারি</span>
-        </div>
-      </div>
-    </article>
-
-    <article class="shop-card" data-category="clothes">
-      <div class="shop-image clothes-image">👗</div>
-      <div class="shop-info">
-        <h3>স্টাইল কর্নার</h3>
-        <p>ছেলে ও মেয়েদের পোশাক</p>
-        <div class="shop-meta">
-          <span>⭐ 4.7</span>
-          <span>৳ ৪০ ডেলিভারি</span>
-        </div>
-      </div>
-    </article>
-
-  </div>
-  <p id="noResults" hidden>কোনো দোকান পাওয়া যায়নি।</p>
-</section>
-
-<section class="seller-section">
-  <div>
-    <span class="tag">আপনি কি দোকানদার?</span>
-    <h2>আপনার দোকানকে নিয়ে আসুন LocalShop-এ</h2>
-    <p>নিজের দোকান ও পণ্যের আসল ছবি দিয়ে অনলাইনে বিক্রি শুরু করুন।</p>
-    <button class="seller-btn">দোকান নিবন্ধন করুন</button>
-  </div>
-  <div class="seller-icon">🏬</div>
-</section>
-
-<section class="photo-notice">
-  <span>📸</span>
-  <div>
-    <h3>পণ্যের আসল ছবি দোকানদারের নিজের</h3>
-    <p>নমুনা ছবিগুলো শুধু ডিজাইন দেখানোর জন্য। আসল সেবায় দোকানদার নিজের পণ্যের ছবি, দাম ও বিবরণ আপলোড করবেন।</p>
-  </div>
-</section>
-
+<section class="benefit-strip wrap"><div><b>🏪</b><span><strong>স্থানীয় দোকান</strong><small>নিজের এলাকার ব্যবসা</small></span></div><div><b>🛍️</b><span><strong>সহজ কেনাকাটা</strong><small>এক জায়গায় অনেক দোকান</small></span></div><div><b>💵</b><span><strong>ক্যাশ অন ডেলিভারি</strong><small>পণ্য পেয়ে টাকা দিন</small></span></div><div><b>🤝</b><span><strong>সরাসরি যোগাযোগ</strong><small>দোকানের সঙ্গে সংযোগ</small></span></div></section>
+<section class="section wrap" id="categories"><div class="section-head"><div><span class="eyebrow">যা খুঁজছেন</span><h2>ক্যাটাগরি অনুযায়ী কেনাকাটা</h2><p>আপনার প্রয়োজনের পণ্য খুঁজে নিন সহজেই।</p></div><a class="text-link" href="#shops">সব দোকান দেখুন →</a></div>
+<div class="category-grid">
+<a class="category-tile" href="#shops" data-filter="grocery"><span>🥬</span><b>মুদি ও বাজার</b><small>নিত্যপ্রয়োজনীয়</small></a>
+<a class="category-tile" href="#shops" data-filter="clothes"><span>👕</span><b>পোশাক</b><small>ছেলে ও মেয়েদের</small></a>
+<a class="category-tile" href="#shops" data-filter="pharmacy"><span>💊</span><b>ফার্মেসি</b><small>স্বাস্থ্যসেবা</small></a>
+<a class="category-tile" href="#shops" data-filter="electronics"><span>📱</span><b>ইলেকট্রনিক্স</b><small>গ্যাজেট ও এক্সেসরিজ</small></a>
+<a class="category-tile" href="#shops" data-filter="food"><span>🍲</span><b>রেস্টুরেন্ট</b><small>খাবার ও নাস্তা</small></a>
+<a class="category-tile" href="#shops" data-filter="stationery"><span>📚</span><b>স্টেশনারি</b><small>বই ও শিক্ষা সামগ্রী</small></a>
+<a class="category-tile" href="#shops" data-filter="beauty"><span>🧴</span><b>কসমেটিকস</b><small>রূপচর্চা</small></a>
+<a class="category-tile" href="#shops" data-filter="other"><span>🧰</span><b>অন্যান্য</b><small>আরও অনেক কিছু</small></a>
+</div></section>
+<section class="section section-soft" id="shops"><div class="wrap"><div class="section-head"><div><span class="eyebrow">আপনার আশেপাশে</span><h2>জনপ্রিয় স্থানীয় দোকান</h2><p>এগুলো ডেমো দোকান। বাস্তবে অনুমোদিত দোকান দেখা যাবে।</p></div><div class="filter-pills"><button class="pill active" data-shop-filter="all">সব</button><button class="pill" data-shop-filter="grocery">মুদি</button><button class="pill" data-shop-filter="food">খাবার</button><button class="pill" data-shop-filter="clothes">পোশাক</button></div></div>
+<div class="shop-grid" id="shopGrid">
+<article class="shop-card" data-category="grocery" data-search="সবুজ স্টোর মুদি বাজার চাল ডাল"><div class="shop-cover cover-green"><span class="shop-emoji">🥦</span><span class="open-label">● ডেমো</span></div><div class="shop-body"><div class="shop-title"><h3>সবুজ স্টোর</h3><span class="rating">★ 4.8</span></div><p>মুদি ও নিত্যপ্রয়োজনীয় পণ্য</p><div class="shop-foot"><span>📍 স্থানীয় এলাকা</span><span>ডেলিভারি ৳২০*</span></div><a href="shop.html" class="btn btn-light btn-block">দোকান দেখুন</a></div></article>
+<article class="shop-card" data-category="food" data-search="স্বাদ রেস্টুরেন্ট খাবার বিরিয়ানি"><div class="shop-cover cover-orange"><span class="shop-emoji">🍛</span><span class="open-label">● ডেমো</span></div><div class="shop-body"><div class="shop-title"><h3>স্বাদ রেস্টুরেন্ট</h3><span class="rating">★ 4.6</span></div><p>দেশি খাবার ও ফাস্টফুড</p><div class="shop-foot"><span>📍 স্থানীয় এলাকা</span><span>ডেলিভারি ৳৩০*</span></div><a href="shop.html" class="btn btn-light btn-block">দোকান দেখুন</a></div></article>
+<article class="shop-card" data-category="clothes" data-search="স্টাইল কর্নার পোশাক জামা"><div class="shop-cover cover-purple"><span class="shop-emoji">👗</span><span class="open-label">● ডেমো</span></div><div class="shop-body"><div class="shop-title"><h3>স্টাইল কর্নার</h3><span class="rating">★ 4.7</span></div><p>ছেলে ও মেয়েদের পোশাক</p><div class="shop-foot"><span>📍 স্থানীয় এলাকা</span><span>ডেলিভারি ৳৪০*</span></div><a href="shop.html" class="btn btn-light btn-block">দোকান দেখুন</a></div></article>
+</div><p class="demo-note">*দোকানের নাম, রেটিং ও ডেলিভারি চার্জ নমুনা হিসেবে দেখানো হয়েছে।</p></div></section>
+<section class="seller-banner wrap"><div><span class="eyebrow eyebrow-light">দোকানদারদের জন্য</span><h2>আপনার দোকানকে অনলাইনে নিয়ে আসুন</h2><p>দোকানের পণ্য, আসল ছবি ও দাম নিজেই যোগ করুন। এলাকার ক্রেতাদের কাছে পৌঁছে যান।</p><a class="btn btn-white" href="register.html">বিনামূল্যে শুরু করুন <span>→</span></a></div><div class="seller-art">🏬<span>📦</span></div></section>
+<section class="section wrap"><div class="section-head"><div><span class="eyebrow">কেন LocalShop?</span><h2>কেনাকাটা হোক আরও সহজ</h2></div></div><div class="why-grid"><div class="why-card"><span>📍</span><h3>কাছের দোকান খুঁজুন</h3><p>নিজের এলাকার দোকান ও পণ্য এক জায়গায় দেখুন।</p></div><div class="why-card"><span>🧾</span><h3>অর্ডারের হিসাব রাখুন</h3><p>আপনার অর্ডার ও অর্ডারের অবস্থা এক জায়গায় দেখুন।</p></div><div class="why-card"><span>🔒</span><h3>নিরাপদ অভিজ্ঞতা</h3><p>তথ্যের গোপনীয়তা ও নিরাপত্তাকে গুরুত্ব দিয়ে তৈরি হচ্ছে।</p></div></div></section>
 </main>
-
-<footer>
-  <h2>LocalShop</h2>
-  <p>আপনার এলাকার সব দোকান, এক অ্যাপে।</p>
-  <small>© 2026 LocalShop</small>
-</footer>
-
-<script type="module" src="app.js"></script>
-</body>
-</html>
+<footer class="footer"><div class="wrap footer-inner"><div><a class="brand brand-footer" href="index.html"><span class="brand-mark">L</span><span>Local<span class="brand-light">Shop</span></span></a><p>আপনার এলাকার সব দোকান, এক অ্যাপে।</p></div><div class="footer-links"><a href="login.html">লগইন</a><a href="register.html">দোকান নিবন্ধন</a><a href="orders.html">অর্ডার</a><a href="admin.html">অ্যাডমিন ডেমো</a></div></div><div class="wrap footer-bottom">© 2026 LocalShop. ডেমো সংস্করণ।</div></footer>
+<nav class="mobile-nav"><a class="selected" href="index.html">⌂<small>হোম</small></a><a href="#categories">▦<small>ক্যাটাগরি</small></a><a href="cart.html">🛒<small>কার্ট</small></a><a href="orders.html">▤<small>অর্ডার</small></a><a href="profile.html">♙<small>প্রোফাইল</small></a></nav>
+<script src="app.js"></script>
+</body></html>
