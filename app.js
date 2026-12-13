@@ -109,11 +109,19 @@ document.querySelectorAll("[data-register-role]").forEach(btn => btn.addEventLis
   document.querySelectorAll("#sellerFields input, #sellerFields select, #sellerFields textarea").forEach(el => {
     el.required = registerRole === "seller";
   });
+  const sellerCode = document.getElementById("sellerAccessCode");
+  if (sellerCode) sellerCode.required = registerRole === "seller";
 }));
 const registerForm = document.getElementById("registerForm");
 if (registerForm) registerForm.addEventListener("submit", e => {
   e.preventDefault();
-  document.getElementById("registerMessage").textContent = "ডেমো ফর্ম সম্পন্ন হয়েছে। বাস্তব অ্যাকাউন্ট তৈরি এখনো চালু নয়।";
+  const codeField = document.getElementById("sellerAccessCode");
+  if (registerRole === "seller" && (!codeField || !codeField.value.trim())) {
+    document.getElementById("registerMessage").textContent = "দোকানদার নিবন্ধনের জন্য অ্যাডমিনের দেওয়া কোড প্রয়োজন।";
+    codeField?.focus();
+    return;
+  }
+  document.getElementById("registerMessage").textContent = registerRole === "seller" ? "কোডের ডিজাইন ধাপ সম্পন্ন। আসল কোড সার্ভারে যাচাই না হওয়া পর্যন্ত অ্যাকাউন্ট তৈরি হবে না।" : "এটি ডেমো। কাস্টমার অ্যাকাউন্ট তৈরি backend যুক্ত হলে চালু হবে।";
 });
 
 const checkout = document.getElementById("checkoutForm");
@@ -132,3 +140,12 @@ if (productForm) productForm.addEventListener("submit", e => {
   e.preventDefault();
   document.getElementById("productMessage").textContent = "ডেমো ফর্ম। Firebase Storage ও Database যুক্ত হলে পণ্য সংরক্ষণ হবে।";
 });
+
+
+// Additional LocalShop design-demo controls (not production security).
+const deliveryForm = document.getElementById("deliveryForm");
+if (deliveryForm) deliveryForm.addEventListener("submit", e => { e.preventDefault(); document.getElementById("deliveryMessage").textContent = "ডেমো: ডেলিভারি চার্জের সেটিংস দেখানো হলো। স্থায়ী সংরক্ষণ backend যুক্ত হলে হবে।"; });
+const copyRecovery = document.getElementById("copyRecovery");
+if (copyRecovery) copyRecovery.addEventListener("click", async () => { const code = document.getElementById("recoveryCode").textContent; try { await navigator.clipboard.writeText(code); copyRecovery.textContent = "কপি হয়েছে"; } catch { copyRecovery.textContent = code; } });
+const codeForm = document.getElementById("codeForm");
+if (codeForm) codeForm.addEventListener("submit", e => { e.preventDefault(); const months = document.getElementById("codePlan").value; const count = Math.min(100, Math.max(1, Number(document.getElementById("codeQuantity").value || 1))); const codes = Array.from({length:count}, () => "LS-DEMO-" + Math.random().toString(36).slice(2,8).toUpperCase()); document.getElementById("codeMessage").textContent = "ডেমো " + months + " মাসের কোড: " + codes.join(", ") + " (এগুলো বাস্তব কোড নয়)"; });
